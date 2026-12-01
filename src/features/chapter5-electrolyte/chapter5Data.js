@@ -11,10 +11,10 @@ export const DIAGNOSTIC_QUESTIONS = [
     number: 1,
     question: 'Jika 1 mol glukosa (C₆H₁₂O₆, nonelektrolit) dan 1 mol garam dapur (NaCl, elektrolit kuat) masing-masing dilarutkan ke dalam 1 kg air murni, bagaimanakah jumlah partikel terlarut bebas yang berada di dalam larutan?',
     options: [
-      { key: 'A', text: 'Jumlah partikel keduanya sama banyak karena sama-sama berasal dari 1 mol zat terlarut.' },
-      { key: 'B', text: 'Partikel larutan NaCl berjumlah dua kali lipat lebih banyak daripada glukosa karena terurai menjadi ion Na⁺ dan Cl⁻.' },
-      { key: 'C', text: 'Partikel glukosa lebih banyak karena ukuran molekul glukosa jauh lebih besar daripada ion garam.' },
-      { key: 'D', text: 'Jumlah partikel tidak dapat dipastikan sebelum larutan dipanaskan hingga mendidih.' }
+      { key: 'A', text: 'Jumlah partikel keduanya sama banyak karena sama-sama berasal dari 1 mol zat terlarut ke dalam 1 kg air.' },
+      { key: 'B', text: 'Partikel larutan NaCl berjumlah dua kali lebih banyak karena terurai menjadi ion Na⁺ dan ion Cl⁻ bebas.' },
+      { key: 'C', text: 'Partikel glukosa berjumlah lebih banyak karena ukuran molekulnya jauh lebih besar daripada ion Na⁺ dan Cl⁻.' },
+      { key: 'D', text: 'Jumlah partikel terlarut tidak dapat dipastikan sebelum kedua larutan diuji titik didihnya terlebih dahulu.' }
     ],
     correctKey: 'B',
     explanation: 'Glukosa adalah nonelektrolit yang tidak terionisasi (1 mol glukosa tetap 1 mol partikel molekul). Sebaliknya, NaCl adalah elektrolit kuat yang terdisosiasi sempurna menjadi 1 mol Na⁺ dan 1 mol Cl⁻, sehingga menghasilkan total 2 mol partikel ion bebas (dua kali lipat).'
@@ -24,10 +24,10 @@ export const DIAGNOSTIC_QUESTIONS = [
     number: 2,
     question: 'Air murni membeku pada 0°C, dan larutan glukosa 1 molal membeku pada -1,86°C. Berdasarkan prediksimu, pada suhu berapakah larutan garam NaCl 1 molal akan membeku?',
     options: [
-      { key: 'A', text: 'Tepat pada -1,86°C juga, karena konsentrasi molalitas kedua larutan sama-sama 1 m.' },
-      { key: 'B', text: 'Sekitar -0,93°C (lebih hangat), karena garam memiliki sifat menahan dingin.' },
-      { key: 'C', text: 'Sekitar -3,72°C secara teoritis (hampir 2 kali lipat lebih dingin), karena menghasilkan 2 ion per satuan rumus.' },
-      { key: 'D', text: 'Tetap pada 0°C karena titik beku pelarut air tidak dapat diubah oleh garam.' }
+      { key: 'A', text: 'Tepat pada -1,86°C juga, karena konsentrasi molalitas awal kedua larutan tersebut sama-sama bernilai 1 molal.' },
+      { key: 'B', text: 'Sekitar -0,93°C (lebih hangat), karena sifat garam dapur justru menahan molekul air agar lebih sulit membeku.' },
+      { key: 'C', text: 'Sekitar -3,72°C secara ideal, karena setiap satuan rumus NaCl terurai sempurna menghasilkan dua ion bebas.' },
+      { key: 'D', text: 'Tetap pada 0°C seperti air murni, karena titik beku pelarut air tidak dapat diubah oleh penambahan garam.' }
     ],
     correctKey: 'C',
     explanation: 'Sifat koligatif sebanding dengan jumlah partikel terlarut. Karena 1 molal NaCl menghasilkan 2 molal ion bebas (i = 2), maka penurunan titik bekunya adalah 2 × 1,86°C = 3,72°C, sehingga larutan membeku pada suhu ideal -3,72°C (dua kali lebih rendah daripada glukosa).'
@@ -37,10 +37,10 @@ export const DIAGNOSTIC_QUESTIONS = [
     number: 3,
     question: 'Apakah semua larutan elektrolit (seperti NaCl, CaCl₂, dan asam cuka CH₃COOH) memiliki nilai faktor van \'t Hoff yang sama, yaitu i = 2?',
     options: [
-      { key: 'A', text: 'Ya, semua zat yang berlabel elektrolit selalu memiliki i = 2.' },
-      { key: 'B', text: 'Tidak, nilai i bergantung pada jumlah ion per molekul (n) dan derajat ionisasi (α); CaCl₂ memiliki n = 3 (i ≈ 3), sedangkan CH₃COOH hanya terionisasi sebagian (i ≈ 1,05).' },
-      { key: 'C', text: 'Tidak, hanya larutan asam yang memiliki i = 2, sedangkan larutan garam selalu memiliki i = 1.' },
-      { key: 'D', text: 'Ya, asalkan konsentrasi larutannya dibuat sama-sama encer pada 0,1 molal.' }
+      { key: 'A', text: 'Ya, karena semua zat yang tergolong elektrolit di dalam air selalu terdisosiasi menghasilkan dua ion dengan nilai i = 2.' },
+      { key: 'B', text: 'Tidak, nilai i bergantung pada jumlah ion (n) dan derajat ionisasi (α), seperti CaCl₂ (i ≈ 3) dan CH₃COOH (i ≈ 1,05).' },
+      { key: 'C', text: 'Tidak, hanya senyawa asam yang memiliki nilai i = 2, sedangkan semua garam selalu memiliki faktor van \'t Hoff i = 1.' },
+      { key: 'D', text: 'Ya, semua elektrolit pasti memiliki i = 2 asalkan konsentrasi larutannya dibuat sama-sama encer pada suhu ruang.' }
     ],
     correctKey: 'B',
     explanation: 'Nilai faktor van \'t Hoff dirumuskan dengan i = 1 + (n - 1)α. CaCl₂ terurai menjadi 3 ion (Ca²⁺ + 2Cl⁻) dengan α ≈ 1 sehingga i ≈ 3. Sementara asam cuka CH₃COOH adalah elektrolit lemah dengan α sangat kecil (misal α = 0,05), sehingga i = 1 + (2 - 1)(0,05) = 1,05 (mendekati 1).'
@@ -50,10 +50,10 @@ export const DIAGNOSTIC_QUESTIONS = [
     number: 4,
     question: 'Mengapa larutan asam cuka (CH₃COOH) 0,1 molal menghasilkan kenaikan titik didih yang jauh lebih kecil dibandingkan larutan asam klorida (HCl) 0,1 molal, padahal keduanya sama-sama senyawa asam biner?',
     options: [
-      { key: 'A', text: 'Karena massa molekul (Mr) asam cuka lebih berat sehingga sulit mendidih.' },
-      { key: 'B', text: 'Karena HCl adalah elektrolit kuat yang terionisasi 100% (α = 1, i = 2), sedangkan CH₃COOH adalah elektrolit lemah yang hanya terionisasi sebagian kecil (α << 1, i ≈ 1,02–1,05).' },
-      { key: 'C', text: 'Karena asam cuka mudah menguap bersama pelarut air saat dipanaskan.' },
-      { key: 'D', text: 'Karena HCl bereaksi langsung dengan molekul air membentuk ikatan kovalen baru.' }
+      { key: 'A', text: 'Karena massa molekul relatif (Mr) asam cuka jauh lebih besar daripada HCl sehingga partikelnya sulit bergerak saat dididihkan.' },
+      { key: 'B', text: 'Karena HCl terionisasi sempurna (elektrolit kuat, i = 2), sedangkan CH₃COOH hanya terionisasi sebagian kecil (i ≈ 1,02).' },
+      { key: 'C', text: 'Karena asam cuka tergolong zat volatil yang mudah menguap bersama pelarut air sehingga uapnya cepat mendesak permukaan.' },
+      { key: 'D', text: 'Karena HCl bereaksi langsung dengan molekul air membentuk ikatan kovalen baru yang menahan pelepasan uap air ke udara.' }
     ],
     correctKey: 'B',
     explanation: 'Kekuatan sifat koligatif elektrolit ditentukan oleh derajat ionisasinya (α). HCl terionisasi total menjadi H⁺ dan Cl⁻ sehingga jumlah partikelnya berlipat dua (i ≈ 2). Sebaliknya, CH₃COOH sebagian besar tetap berada dalam bentuk molekul utuh dan hanya sekitar 1–5% yang terurai menjadi ion, sehingga faktor pengali i hanya sedikit di atas 1.'

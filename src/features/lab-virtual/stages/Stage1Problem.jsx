@@ -50,18 +50,10 @@ export default function Stage1Problem({
   );
 
   // === 5. Aktivitas 1.2: Variabel & Rumusan Masalah ===
-  const [independentVar, setIndependentVar] = useState(
-    data.independentVar || 'Jenis zat terlarut (nonelektrolit vs elektrolit) dan konsentrasi molalitas'
-  );
-  const [dependentVar, setDependentVar] = useState(
-    data.dependentVar || 'Penurunan titik beku (ΔTf) dan bentuk kurva pendinginan'
-  );
-  const [controlVar, setControlVar] = useState(
-    data.controlVar || 'Volume pelarut (air), jenis wadah, laju pendinginan, dan sensor suhu yang sama'
-  );
-  const [problemStatement, setProblemStatement] = useState(
-    data.problemStatement || 'Seberapa besar penurunan titik beku air jika ditambahkan gula atau garam dengan molalitas tertentu, dan bagaimana perbedaan kurva pendinginannya?'
-  );
+  const [independentVar, setIndependentVar] = useState(data.independentVar || '');
+  const [dependentVar, setDependentVar] = useState(data.dependentVar || '');
+  const [controlVar, setControlVar] = useState(data.controlVar || '');
+  const [problemStatement, setProblemStatement] = useState(data.problemStatement || '');
 
   const [isSavedFeedback, setIsSavedFeedback] = useState(false);
 
@@ -147,6 +139,10 @@ export default function Stage1Problem({
       return;
     }
     if (!validatePredictions()) return;
+    if (!independentVar.trim() || !dependentVar.trim() || !controlVar.trim()) {
+      alert('⚠️ Mohon lengkapi variabel bebas, variabel terikat, dan variabel kontrol pada Aktivitas 1.2.');
+      return;
+    }
     if (!problemStatement.trim()) {
       alert('⚠️ Mohon lengkapi rumusan masalah penelitian pada Aktivitas 1.2.');
       return;
@@ -613,7 +609,8 @@ export default function Stage1Problem({
                 type="text"
                 value={independentVar}
                 onChange={(e) => setIndependentVar(e.target.value)}
-                style={{ width: '100%', padding: '0.45rem', borderRadius: '6px', border: '1px solid #CBD5E1', fontSize: '0.88rem' }}
+                placeholder="Tuliskan variabel yang diubah-ubah..."
+                style={{ width: '100%', padding: '0.45rem', borderRadius: '6px', border: '1px solid #CBD5E1', fontSize: '0.88rem', boxSizing: 'border-box' }}
               />
             </div>
 
@@ -625,7 +622,8 @@ export default function Stage1Problem({
                 type="text"
                 value={dependentVar}
                 onChange={(e) => setDependentVar(e.target.value)}
-                style={{ width: '100%', padding: '0.45rem', borderRadius: '6px', border: '1px solid #CBD5E1', fontSize: '0.88rem' }}
+                placeholder="Tuliskan variabel yang diamati/diukur..."
+                style={{ width: '100%', padding: '0.45rem', borderRadius: '6px', border: '1px solid #CBD5E1', fontSize: '0.88rem', boxSizing: 'border-box' }}
               />
             </div>
 
@@ -637,7 +635,8 @@ export default function Stage1Problem({
                 type="text"
                 value={controlVar}
                 onChange={(e) => setControlVar(e.target.value)}
-                style={{ width: '100%', padding: '0.45rem', borderRadius: '6px', border: '1px solid #CBD5E1', fontSize: '0.88rem' }}
+                placeholder="Tuliskan variabel yang dijaga konstan..."
+                style={{ width: '100%', padding: '0.45rem', borderRadius: '6px', border: '1px solid #CBD5E1', fontSize: '0.88rem', boxSizing: 'border-box' }}
               />
             </div>
           </div>
@@ -651,7 +650,7 @@ export default function Stage1Problem({
               rows={3}
               value={problemStatement}
               onChange={(e) => setProblemStatement(e.target.value)}
-              placeholder="Contoh: Seberapa besar penurunan titik beku air jika ditambahkan gula/garam dengan molalitas tertentu?"
+              placeholder="Tuliskan rumusan masalah penelitian dalam bentuk kalimat tanya..."
               style={{
                 width: '100%',
                 padding: '0.65rem 0.85rem',

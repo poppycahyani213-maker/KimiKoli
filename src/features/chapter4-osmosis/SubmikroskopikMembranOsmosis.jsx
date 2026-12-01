@@ -473,7 +473,7 @@ export default function SubmikroskopikMembranOsmosis() {
         textAlign: 'center',
         fontWeight: 600
       }}>
-        <span style={{ color: '#0284C7', fontWeight: 800 }}>●</span> Molekul air ($H_2O$, Ø ~0,28 nm) muat menembus pori ·{' '}
+        <span style={{ color: '#0284C7', fontWeight: 800 }}>●</span> Molekul air (H₂O, Ø ~0,28 nm) muat menembus pori ·{' '}
         <span style={{ color: '#EA580C', fontWeight: 800 }}>●</span> Partikel zat terlarut (Ø ~1 nm) tertahan oleh membran
       </div>
 

@@ -9,8 +9,8 @@ import {
   saveStudentRecord 
 } from './utils/storage';
 import { isTeacherEmail } from './config/teachers';
-import { signOut } from 'firebase/auth';
-import { auth } from './services/firebase';
+import { signOut, onAuthStateChanged } from 'firebase/auth';
+import { auth, syncStudentRecordToFirestore } from './services/firebase';
 
 // Komponen Halaman
 import LoginPage from './features/auth/LoginPage';
@@ -230,6 +230,48 @@ export default function App() {
         setPretestAnswers(saved.pretestAnswers || {});
         setIsLabVirtualCompleted(Boolean(saved.labVirtualCompleted));
         setDiagnosticAssessment(saved.diagnosticAssessment || null);
+
+        // Sinkronkan progres siswa yang sudah ada ke Firestore saat sesi Firebase siap
+        if (safeUser.role === 'student' && auth) {
+          const hasAnyProgress = Boolean(
+            saved.pretestCompleted ||
+            (saved.completedChapters && saved.completedChapters.length > 0) ||
+            saved.labVirtualCompleted ||
+            saved.diagnosticAssessment
+          );
+          if (hasAnyProgress) {
+            const unsubscribe = onAuthStateChanged(auth, (fbUser) => {
+              if (fbUser) {
+                const chapters = saved.completedChapters || [];
+                const missionCount = saved.labVirtualCompleted
+                  ? 6
+                  : Math.min(6, (saved.pretestCompleted ? 1 : 0) + chapters.length);
+                const xp =
+                  (saved.pretestCompleted ? 20 : 0) +
+                  chapters.length * 30 +
+                  (saved.labVirtualCompleted ? 40 : 0);
+                syncStudentRecordToFirestore({
+                  name: safeUser.name,
+                  email: safeUser.email || fbUser.email || '',
+                  className: safeUser.className,
+                  pretestCompleted: Boolean(saved.pretestCompleted),
+                  pretestScore: saved.pretestScore ?? 0,
+                  pretestTotal: saved.pretestTotal ?? 8,
+                  progressMissions: `${missionCount}/6 Misi`,
+                  xp,
+                  ...(saved.diagnosticAssessment
+                    ? {
+                        diagnosticScore: saved.diagnosticAssessment.latestScore ?? 0,
+                        diagnosticXp: saved.diagnosticAssessment.xpEarned ?? 0
+                      }
+                    : {})
+                });
+                unsubscribe();
+              }
+            });
+            return () => unsubscribe();
+          }
+        }
       }
     } else {
       setCurrentUser(null);

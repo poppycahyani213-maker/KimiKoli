@@ -237,8 +237,10 @@ function translateFirebaseError(error) {
  * Simpan / perbarui progres & nilai siswa ke Cloud Firestore (koleksi student_records)
  */
 export async function syncStudentRecordToFirestore(record) {
-  if (!db || !isFirebaseConfigured || !auth?.currentUser) return false;
+  if (!db || !isFirebaseConfigured || !auth) return false;
   try {
+    await auth.authStateReady();
+    if (!auth.currentUser) return false;
     const uid = auth.currentUser.uid;
     const payload = {
       ...record,
@@ -258,8 +260,10 @@ export async function syncStudentRecordToFirestore(record) {
  * Ambil seluruh rekap nilai siswa dari Cloud Firestore (khusus Guru)
  */
 export async function fetchAllStudentRecordsFromFirestore() {
-  if (!db || !isFirebaseConfigured || !auth?.currentUser) return null;
+  if (!db || !isFirebaseConfigured || !auth) return null;
   try {
+    await auth.authStateReady();
+    if (!auth.currentUser) return null;
     const snapshot = await getDocs(collection(db, 'student_records'));
     const list = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
     list.sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));

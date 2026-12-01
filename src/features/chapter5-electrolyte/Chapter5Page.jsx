@@ -7,6 +7,7 @@ import MisconceptionCard from '../../components/chemistry/MisconceptionCard';
 import { FormulaRenderer } from '../../components/chemistry/FormulaRenderer';
 import { getStoredData, setStoredData, getAuthUser } from '../../utils/storage';
 import imgElektrolit from '../../assets/fenomena-elektrolit.jpg';
+import imgElektrolitEngagement from '../../assets/fenomena-elektrolit-engagement.jpg';
 
 // Subkomponen modular Bab 5 (Alur 5E)
 import DiagnosticTest from './DiagnosticTest';
@@ -323,7 +324,7 @@ export default function Chapter5Page({ onComplete, isCompleted }) {
                 </p>
               </div>
 
-              {imgElektrolit && (
+              {imgElektrolitEngagement && (
                 <div style={{
                   borderRadius: '12px',
                   overflow: 'hidden',
@@ -335,7 +336,7 @@ export default function Chapter5Page({ onComplete, isCompleted }) {
                   background: '#F8FAFC'
                 }}>
                   <img
-                    src={imgElektrolit}
+                    src={imgElektrolitEngagement}
                     alt="Fenomena Larutan Elektrolit"
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />

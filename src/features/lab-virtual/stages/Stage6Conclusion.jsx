@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
 import Card from '../../../components/common/Card';
 import Button from '../../../components/common/Button';
-import ParticleCanvas from '../components/ParticleCanvas';
-import SketchCurveCanvas from '../components/SketchCurveCanvas';
 import { TAMPILKAN_PEMBAHASAN } from '../labConfig';
 
 /**
@@ -91,21 +89,6 @@ export default function Stage6Conclusion({
   onFinalizeLab,
   onPrevStage
 }) {
-  // === 1. Pertanyaan 1 (Bentuk Grafik & Model Partikel) ===
-  // 1a. Tiga kanvas partikel larutan saat membeku (awal, tengah, akhir)
-  const [particlesStart, setParticlesStart] = useState(data.particlesStart || []);
-  const [particlesMiddle, setParticlesMiddle] = useState(data.particlesMiddle || []);
-  const [particlesEnd, setParticlesEnd] = useState(data.particlesEnd || []);
-  const [explanation1a, setExplanation1a] = useState(
-    data.explanation1a || 'Saat air mulai membeku, kristal es yang terbentuk adalah es murni. Akibatnya, zat terlarut tertinggal di dalam cairan sisa, menyebabkan konsentrasi larutan sisa semakin pekat sehingga titik bekunya terus bergeser turun dan grafik tidak mendatar sempurna.'
-  );
-
-  // 1b. Sketsa kurva prediksi CaCl2 1 m vs NaCl 1 m
-  const [sketchStrokes, setSketchStrokes] = useState(data.sketchStrokes || []);
-  const [explanation1b, setExplanation1b] = useState(
-    data.explanation1b || 'CaCl₂ terurai menjadi 3 ion (1 Ca²⁺ + 2 Cl⁻, i ≈ 3), sehingga jumlah partikelnya lebih banyak daripada NaCl (i ≈ 2). Kurva CaCl₂ berada jauh lebih rendah di bawah kurva NaCl dengan ΔTf teoretis sekitar 5,58°C.'
-  );
-
   // === 2. Pertanyaan 2 (Uji Model dengan Data) ===
   const [causeHypothesis, setCauseHypothesis] = useState(data.causeHypothesis || '(a)');
   const [graphEvidence, setGraphEvidence] = useState(data.graphEvidence || '');
@@ -160,12 +143,6 @@ export default function Stage6Conclusion({
 
   // Kompilasi data saat ini
   const getCurrentState = () => ({
-    particlesStart,
-    particlesMiddle,
-    particlesEnd,
-    explanation1a,
-    sketchStrokes,
-    explanation1b,
     causeHypothesis,
     graphEvidence,
     designChangeProposal,
@@ -193,14 +170,6 @@ export default function Stage6Conclusion({
 
   // Validasi sebelum menyelesaikan tahap 6
   const handleCompleteStage6 = () => {
-    if (!explanation1a.trim()) {
-      alert('⚠️ Mohon lengkapi penjelasan pada Pertanyaan 1a mengenai bentuk kurva pendinginan larutan.');
-      return;
-    }
-    if (!explanation1b.trim()) {
-      alert('⚠️ Mohon lengkapi penjelasan pada Pertanyaan 1b mengenai prediksi kurva CaCl₂.');
-      return;
-    }
     if (!graphEvidence.trim() || !designChangeProposal.trim()) {
       alert('⚠️ Mohon lengkapi bukti grafik dan usulan desain alat pada Pertanyaan 2.');
       return;
@@ -264,127 +233,6 @@ export default function Stage6Conclusion({
               Pada tahap puncak ini, kalian akan menganalisis bentuk kurva secara mendalam, mengevaluasi galat pengukuran,
               membandingkan prediksi awal, dan menyimpulkan rahasia sifat koligatif larutan.
             </p>
-          </div>
-        </div>
-
-        {/* ============================================================== */}
-        {/* 1. PERTANYAAN 1: Menjelaskan Bentuk Grafik                      */}
-        {/* ============================================================== */}
-        <div style={{
-          background: '#FFFFFF',
-          border: '1.5px solid #CBD5E1',
-          borderRadius: '14px',
-          padding: '1.25rem',
-          marginBottom: '1.5rem'
-        }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.65rem' }}>
-            <span style={{ fontSize: '1.3rem' }}>📈</span>
-            <strong style={{ fontSize: '1.08rem', color: '#0F172A' }}>
-              Pertanyaan 1: Menjelaskan Bentuk Grafik Pendinginan
-            </strong>
-          </div>
-
-          <div style={{
-            background: '#F8FAFC',
-            padding: '0.85rem 1rem',
-            borderRadius: '10px',
-            borderLeft: '4px solid #0284C7',
-            marginBottom: '1rem',
-            fontSize: '0.94rem',
-            color: '#1E293B',
-            fontStyle: 'italic'
-          }}>
-            &ldquo;Pada kurva air murni terdapat bagian datar (plateau), tetapi pada kurva larutan suhu terus menurun landai dan tidak pernah benar-benar datar.&rdquo;
-          </div>
-
-          {/* 1a. Tiga Kanvas Partikel Pembekuan Larutan */}
-          <div style={{ marginBottom: '1.25rem' }}>
-            <strong style={{ display: 'block', fontSize: '0.95rem', color: '#0369A1', marginBottom: '0.4rem' }}>
-              1a. Pemodelan Partikel Submikroskopik Selama Pembekuan Larutan:
-            </strong>
-            <p style={{ margin: '0 0 0.75rem 0', fontSize: '0.86rem', color: '#64748B' }}>
-              Modelkan susunan molekul air (○) dan partikel zat terlarut (●) pada tiga waktu pembekuan: awal, tengah, dan akhir.
-            </p>
-
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '0.75rem', marginBottom: '0.85rem' }}>
-              <ParticleCanvas
-                title="Awal Pembekuan"
-                subtitle="Kristal es pertama mulai terbentuk"
-                particles={particlesStart}
-                onChange={setParticlesStart}
-                height={160}
-              />
-              <ParticleCanvas
-                title="Tengah Pembekuan"
-                subtitle="Sebagian air telah membeku jadi es"
-                particles={particlesMiddle}
-                onChange={setParticlesMiddle}
-                height={160}
-              />
-              <ParticleCanvas
-                title="Akhir Pembekuan"
-                subtitle="Sebagian besar air membeku, larutan sisa sangat pekat"
-                particles={particlesEnd}
-                onChange={setParticlesEnd}
-                height={160}
-              />
-            </div>
-
-            <label style={{ display: 'block', fontWeight: 700, fontSize: '0.88rem', color: '#1E293B', marginBottom: '0.3rem' }}>
-              Penjelasanku (Mengapa titik beku larutan terus bergeser selama pembekuan):
-            </label>
-            <textarea
-              rows={3}
-              value={explanation1a}
-              onChange={(e) => setExplanation1a(e.target.value)}
-              placeholder="Jelaskan apa yang terjadi pada konsentrasi zat terlarut dalam cairan sisa ketika molekul air membeku menjadi es kristal murni..."
-              style={{
-                width: '100%',
-                padding: '0.65rem 0.85rem',
-                borderRadius: '8px',
-                border: '1.5px solid #CBD5E1',
-                fontSize: '0.92rem',
-                fontFamily: "'Times New Roman', Times, serif",
-                resize: 'vertical',
-                boxSizing: 'border-box'
-              }}
-            />
-          </div>
-
-          {/* 1b. Sketsa Kurva Prediksi CaCl2 vs NaCl */}
-          <div>
-            <strong style={{ display: 'block', fontSize: '0.95rem', color: '#0369A1', marginBottom: '0.4rem' }}>
-              1b. Prediksi Kurva CaCl₂ 1 m Dibandingkan NaCl 1 m:
-            </strong>
-            <p style={{ margin: '0 0 0.75rem 0', fontSize: '0.86rem', color: '#64748B' }}>
-              Gambarkan sketsa kurva pendinginan CaCl₂ 1 m (pena merah) dibandingkan kurva NaCl 1 m (pena biru) pada kanvas sumbu di bawah:
-            </p>
-
-            <SketchCurveCanvas
-              strokes={sketchStrokes}
-              onChange={setSketchStrokes}
-              height={230}
-            />
-
-            <label style={{ display: 'block', fontWeight: 700, fontSize: '0.88rem', color: '#1E293B', marginBottom: '0.3rem' }}>
-              Alasan Partikelnya (Ion-ion dan faktor van &apos;t Hoff):
-            </label>
-            <textarea
-              rows={2}
-              value={explanation1b}
-              onChange={(e) => setExplanation1b(e.target.value)}
-              placeholder="Jelaskan perbandingan jumlah ion yang dihasilkan oleh disosiasi CaCl₂ vs NaCl, serta dampaknya terhadap penurunan titik beku teoretis..."
-              style={{
-                width: '100%',
-                padding: '0.65rem 0.85rem',
-                borderRadius: '8px',
-                border: '1.5px solid #CBD5E1',
-                fontSize: '0.92rem',
-                fontFamily: "'Times New Roman', Times, serif",
-                resize: 'vertical',
-                boxSizing: 'border-box'
-              }}
-            />
           </div>
         </div>
 
@@ -916,27 +764,6 @@ export default function Stage6Conclusion({
                 <p style={{ margin: 0 }}>
                   Urutan titik beku yang benar adalah <strong>NaCl 1 m (paling rendah, -3,72°C)</strong> &lt; <strong>Gula 1 m (tengah, -1,86°C)</strong> &lt; <strong>Air murni (paling tinggi, 0,00°C)</strong>.
                   Hal ini terjadi karena NaCl terurai sempurna menjadi 2 ion (Na⁺ dan Cl⁻, faktor $i \approx 2$), sehingga jumlah partikel efektifnya dua kali lebih banyak daripada sukrosa (nonelektrolit, $i = 1$).
-                </p>
-              </div>
-
-              {/* Pembahasan 1a */}
-              <div style={{ background: '#FFFFFF', padding: '0.85rem 1rem', borderRadius: '10px', border: '1px solid #BBF7D0' }}>
-                <strong style={{ color: '#047857', display: 'block', marginBottom: '0.25rem' }}>
-                  📌 Pembahasan Pertanyaan 1a (Plateau vs Kurva Landai):
-                </strong>
-                <p style={{ margin: 0 }}>
-                  Es kristal yang terbentuk pada pembekuan adalah es air murni ($H_2O$), sehingga zat terlarut (gula/garam) tertinggal di fasa cair yang belum membeku. Akibatnya, molalitas larutan sisa <strong>semakin meningkat seiring berjalannya pembekuan</strong>, menyebabkan titik beku cairan sisa terus bergeser turun lebih dalam. Inilah mengapa kurva pendinginan larutan terus menurun landai dan tidak pernah mendatar sempurna seperti air murni.
-                </p>
-              </div>
-
-              {/* Pembahasan 1b */}
-              <div style={{ background: '#FFFFFF', padding: '0.85rem 1rem', borderRadius: '10px', border: '1px solid #BBF7D0' }}>
-                <strong style={{ color: '#047857', display: 'block', marginBottom: '0.25rem' }}>
-                  📌 Pembahasan Pertanyaan 1b (Prediksi CaCl₂ 1 m):
-                </strong>
-                <p style={{ margin: 0 }}>
-                  Kalsium klorida terdisosiasi menurut reaksi: CaCl₂ → Ca²⁺ + 2Cl⁻. Jumlah ion terdisosiasi adalah 3 (n = 3, i ≈ 3).
-                  Maka ΔTf = 1,86 × 1 × 3 = 5,58°C, sehingga titik bekunya sekitar <strong>-5,58°C</strong>. Kurva pendinginan CaCl₂ 1 m akan berada jauh lebih rendah di bawah kurva NaCl 1 m.
                 </p>
               </div>
 

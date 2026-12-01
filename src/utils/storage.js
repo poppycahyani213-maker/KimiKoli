@@ -14,6 +14,7 @@
  */
 
 import { isTeacherEmail } from '../config/teachers';
+import { syncStudentRecordToFirestore } from '../services/firebase';
 
 const STORAGE_KEYS = {
   AUTH: 'koligatif_auth_user_v1',
@@ -343,6 +344,8 @@ export function saveStudentRecord(studentData) {
   }
 
   setStoredData(STORAGE_KEYS.STUDENTS_DATABASE, newList);
+  const recordToSync = existingIndex >= 0 ? newList[existingIndex] : updatedRecord;
+  syncStudentRecordToFirestore(recordToSync);
   return newList;
 }
 

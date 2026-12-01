@@ -9,6 +9,13 @@ import {
   signOut,
   updateProfile
 } from 'firebase/auth';
+import {
+  getFirestore,
+  collection,
+  doc,
+  setDoc,
+  getDocs
+} from 'firebase/firestore';
 
 /**
  * Konfigurasi Firebase Project KimiKoli
@@ -41,12 +48,14 @@ export const isFirebaseConfigured = Boolean(
 // Inisialisasi Firebase App
 let app;
 let auth;
+let db;
 let googleProvider;
 
 try {
   if (isFirebaseConfigured) {
     app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
     auth = getAuth(app);
+    db = getFirestore(app);
     googleProvider = new GoogleAuthProvider();
     googleProvider.setCustomParameters({ prompt: 'select_account' });
   }
@@ -224,4 +233,41 @@ function translateFirebaseError(error) {
   }
 }
 
-export { auth };
+/**
+ * Simpan / perbarui progres & nilai siswa ke Cloud Firestore (koleksi student_records)
+ */
+export async function syncStudentRecordToFirestore(record) {
+  if (!db || !isFirebaseConfigured || !auth?.currentUser) return false;
+  try {
+    const uid = auth.currentUser.uid;
+    const payload = {
+      ...record,
+      uid,
+      email: record.email || auth.currentUser.email || '',
+      updatedAt: new Date().toISOString()
+    };
+    await setDoc(doc(db, 'student_records', uid), payload, { merge: true });
+    return true;
+  } catch (err) {
+    console.warn('[Firestore Sync Warning]', err);
+    return false;
+  }
+}
+
+/**
+ * Ambil seluruh rekap nilai siswa dari Cloud Firestore (khusus Guru)
+ */
+export async function fetchAllStudentRecordsFromFirestore() {
+  if (!db || !isFirebaseConfigured || !auth?.currentUser) return null;
+  try {
+    const snapshot = await getDocs(collection(db, 'student_records'));
+    const list = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+    list.sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+    return list;
+  } catch (err) {
+    console.warn('[Firestore Fetch Warning]', err);
+    return null;
+  }
+}
+
+export { auth, db };

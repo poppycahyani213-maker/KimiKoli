@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { getAllStudentRecords, saveStudentRecord, setStoredData, STORAGE_KEYS } from '../../utils/storage';
 import { exportRekapToExcel } from '../../utils/exportExcel';
+import { fetchAllStudentRecordsFromFirestore } from '../../services/firebase';
 
 /**
  * Komponen TeacherDashboard
@@ -14,10 +15,29 @@ export default function TeacherDashboard({ onBackToLearning }) {
   const [students, setStudents] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedClassFilter, setSelectedClassFilter] = useState('ALL');
+  const [isRefreshing, setIsRefreshing] = useState(false);
 
-  const loadData = () => {
-    const list = getAllStudentRecords();
-    setStudents(list);
+  const loadData = async () => {
+    const localList = getAllStudentRecords();
+    setStudents(localList);
+    setIsRefreshing(true);
+    try {
+      const remoteList = await fetchAllStudentRecordsFromFirestore();
+      if (Array.isArray(remoteList) && remoteList.length > 0) {
+        const merged = [...remoteList];
+        localList.forEach((loc) => {
+          const exists = merged.some(
+            (rem) =>
+              (rem.email && loc.email && rem.email.toLowerCase() === loc.email.toLowerCase()) ||
+              (rem.name && loc.name && rem.name.trim().toLowerCase() === loc.name.trim().toLowerCase())
+          );
+          if (!exists) merged.push(loc);
+        });
+        setStudents(merged);
+      }
+    } finally {
+      setIsRefreshing(false);
+    }
   };
 
   useEffect(() => {
@@ -163,6 +183,15 @@ export default function TeacherDashboard({ onBackToLearning }) {
           </div>
 
           <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={loadData}
+              disabled={isRefreshing}
+              style={{ fontSize: '0.85rem', padding: '0.5rem 0.9rem' }}
+            >
+              {isRefreshing ? '⏳ Memuat...' : '🔄 Segarkan Data'}
+            </button>
             {totalStudents === 0 && (
               <button
                 type="button"

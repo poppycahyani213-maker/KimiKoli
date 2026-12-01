@@ -16,13 +16,19 @@ export default function TeacherDashboard({ onBackToLearning }) {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedClassFilter, setSelectedClassFilter] = useState('ALL');
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [firestoreError, setFirestoreError] = useState('');
 
   const loadData = async () => {
     const localList = getAllStudentRecords();
     setStudents(localList);
     setIsRefreshing(true);
+    setFirestoreError('');
     try {
-      const remoteList = await fetchAllStudentRecordsFromFirestore();
+      const result = await fetchAllStudentRecordsFromFirestore();
+      const remoteList = result?.records;
+      if (result?.error) {
+        setFirestoreError(result.error);
+      }
       if (Array.isArray(remoteList) && remoteList.length > 0) {
         const merged = [...remoteList];
         localList.forEach((loc) => {
@@ -117,6 +123,20 @@ export default function TeacherDashboard({ onBackToLearning }) {
           ← Masuk ke Mode Pembelajaran Siswa
         </button>
       </div>
+
+      {firestoreError && (
+        <div style={{
+          background: '#FEF2F2',
+          border: '1px solid #FECACA',
+          color: '#991B1B',
+          borderRadius: 'var(--radius-md)',
+          padding: '0.85rem 1.1rem',
+          marginBottom: '1.25rem',
+          fontSize: '0.9rem'
+        }}>
+          <strong>⚠️ Kendala Koneksi Firestore:</strong> {firestoreError}
+        </div>
+      )}
 
       {/* Kartu Ringkasan Statistik */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem', marginBottom: '2rem' }}>

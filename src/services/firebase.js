@@ -240,14 +240,23 @@ export async function syncStudentRecordToFirestore(record) {
   if (!db || !isFirebaseConfigured || !auth) return false;
   try {
     await auth.authStateReady();
-    if (!auth.currentUser) return false;
+    if (!auth.currentUser) {
+      console.warn('[Firestore Sync] Tidak ada sesi login Firebase (mode tamu/lokal), dilewati.');
+      return false;
+    }
     const uid = auth.currentUser.uid;
-    const payload = {
+    const rawPayload = {
       ...record,
       uid,
+      name: record.name || auth.currentUser.displayName || 'Siswa',
       email: record.email || auth.currentUser.email || '',
+      className: record.className || '-',
       updatedAt: new Date().toISOString()
     };
+    // Hapus seluruh field undefined karena Firestore menolak nilai undefined
+    const payload = Object.fromEntries(
+      Object.entries(rawPayload).filter(([, value]) => value !== undefined)
+    );
     await setDoc(doc(db, 'student_records', uid), payload, { merge: true });
     return true;
   } catch (err) {
@@ -260,17 +269,21 @@ export async function syncStudentRecordToFirestore(record) {
  * Ambil seluruh rekap nilai siswa dari Cloud Firestore (khusus Guru)
  */
 export async function fetchAllStudentRecordsFromFirestore() {
-  if (!db || !isFirebaseConfigured || !auth) return null;
+  if (!db || !isFirebaseConfigured || !auth) {
+    return { records: null, error: 'Firestore belum terkonfigurasi.' };
+  }
   try {
     await auth.authStateReady();
-    if (!auth.currentUser) return null;
+    if (!auth.currentUser) {
+      return { records: null, error: 'Sesi Firebase Auth guru tidak aktif. Silakan keluar lalu masuk kembali dengan Google.' };
+    }
     const snapshot = await getDocs(collection(db, 'student_records'));
     const list = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
     list.sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
-    return list;
+    return { records: list, error: null };
   } catch (err) {
     console.warn('[Firestore Fetch Warning]', err);
-    return null;
+    return { records: null, error: err?.message || 'Gagal membaca data dari Firestore.' };
   }
 }
 

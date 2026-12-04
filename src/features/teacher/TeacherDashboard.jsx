@@ -59,9 +59,10 @@ export default function TeacherDashboard({ onBackToLearning }) {
 
   // Statistik Ringkas
   const totalStudents = students.length;
-  const completedPretestCount = students.filter(s => s.pretestCompleted).length;
-  const averageScore = totalStudents > 0 
-    ? Math.round(students.reduce((acc, curr) => acc + (curr.pretestScore ? (curr.pretestScore / (curr.pretestTotal || 8)) * 100 : 0), 0) / totalStudents)
+  const completedPretestStudents = students.filter(s => s.pretestCompleted);
+  const completedPretestCount = completedPretestStudents.length;
+  const averageScore = completedPretestCount > 0 
+    ? Math.round(completedPretestStudents.reduce((acc, curr) => acc + (curr.pretestScore ? (curr.pretestScore / (curr.pretestTotal || 8)) * 100 : 0), 0) / completedPretestCount)
     : 0;
 
   // Fungsi tambah data dummy contoh untuk pengujian guru
@@ -310,7 +311,13 @@ export default function TeacherDashboard({ onBackToLearning }) {
                         </span>
                       </td>
                       <td style={{ padding: '0.85rem 1rem', color: '#94A3B8', fontSize: '0.85rem' }}>
-                        {s.lastActive || 'Baru saja'}
+                        {s.lastActive ||
+                          (s.updatedAt
+                            ? new Date(s.updatedAt).toLocaleString('id-ID', {
+                                dateStyle: 'medium',
+                                timeStyle: 'short'
+                              })
+                            : '-')}
                       </td>
                     </tr>
                   );

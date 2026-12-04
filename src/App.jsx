@@ -317,6 +317,33 @@ export default function App() {
     setIsLabVirtualCompleted(userLabCompleted);
     setDiagnosticAssessment(userDiagnostic);
 
+    // Catat kehadiran / login siswa ke rekap & Firestore segera setelah login
+    if (resolvedRole === 'student') {
+      const missionCount = userLabCompleted
+        ? 6
+        : Math.min(6, (userPretestCompleted ? 1 : 0) + userCompletedChapters.length);
+      const xp =
+        (userPretestCompleted ? 20 : 0) +
+        userCompletedChapters.length * 30 +
+        (userLabCompleted ? 40 : 0);
+      saveStudentRecord({
+        name: enrichedUser.name,
+        email: enrichedUser.email || '',
+        className: enrichedUser.className || '-',
+        pretestCompleted: userPretestCompleted,
+        pretestScore: saved?.pretestScore ?? 0,
+        pretestTotal: saved?.pretestTotal ?? 8,
+        progressMissions: `${missionCount}/6 Misi`,
+        xp,
+        ...(userDiagnostic
+          ? {
+              diagnosticScore: userDiagnostic.latestScore ?? 0,
+              diagnosticXp: userDiagnostic.xpEarned ?? 0
+            }
+          : {})
+      });
+    }
+
     // Arahkan ke Dashboard sesuai role masing-masing:
     // Guru -> Dashboard Guru ('teacher-dashboard')
     // Siswa -> Dashboard Siswa / Beranda ('home')

@@ -933,7 +933,7 @@ export default function HomePage({
             <p>Setelah pretest selesai, seluruh bab materi dan laboratorium virtual bebas dipelajari kapan saja tanpa urutan.</p>
           </div>
           <div className="mission-duration-tag">
-            Total ±3 JP
+            Total ±12 JP
           </div>
         </div>
 

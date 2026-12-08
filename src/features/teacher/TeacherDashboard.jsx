@@ -62,7 +62,7 @@ export default function TeacherDashboard({ onBackToLearning }) {
   const completedPretestStudents = students.filter(s => s.pretestCompleted);
   const completedPretestCount = completedPretestStudents.length;
   const averageScore = completedPretestCount > 0 
-    ? Math.round(completedPretestStudents.reduce((acc, curr) => acc + (curr.pretestScore ? (curr.pretestScore / (curr.pretestTotal || 8)) * 100 : 0), 0) / completedPretestCount)
+    ? Math.round(completedPretestStudents.reduce((acc, curr) => acc + (curr.pretestScore ? (curr.pretestScore / (curr.pretestTotal || 10)) * 100 : 0), 0) / completedPretestCount)
     : 0;
 
   // Fungsi tambah data dummy contoh untuk pengujian guru
@@ -272,7 +272,7 @@ export default function TeacherDashboard({ onBackToLearning }) {
                       <td style={{ padding: '0.85rem 1rem', color: '#475569' }}>{s.className}</td>
                       <td style={{ padding: '0.85rem 1rem' }}>
                         <span style={{ fontWeight: 700, color: s.pretestCompleted ? '#0284C7' : '#94A3B8' }}>
-                          {s.pretestCompleted ? `${s.pretestScore} / ${s.pretestTotal || 8} Soal` : 'Belum selesai'}
+                          {s.pretestCompleted ? `${s.pretestScore} / ${s.pretestTotal || 10} Soal` : 'Belum selesai'}
                         </span>
                       </td>
                       <td style={{ padding: '0.85rem 1rem' }}>

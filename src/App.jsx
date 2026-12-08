@@ -11,6 +11,7 @@ import {
 import { isTeacherEmail } from './config/teachers';
 import { signOut, onAuthStateChanged } from 'firebase/auth';
 import { auth, syncStudentRecordToFirestore } from './services/firebase';
+import { PRETEST_QUESTIONS } from './data/pretestQuestions';
 
 // Komponen Halaman
 import LoginPage from './features/auth/LoginPage';
@@ -256,7 +257,7 @@ export default function App() {
                   className: safeUser.className,
                   pretestCompleted: Boolean(saved.pretestCompleted),
                   pretestScore: saved.pretestScore ?? 0,
-                  pretestTotal: saved.pretestTotal ?? 8,
+                  pretestTotal: saved.pretestTotal ?? PRETEST_QUESTIONS.length,
                   progressMissions: `${missionCount}/6 Misi`,
                   xp,
                   ...(saved.diagnosticAssessment
@@ -332,7 +333,7 @@ export default function App() {
         className: enrichedUser.className || '-',
         pretestCompleted: userPretestCompleted,
         pretestScore: saved?.pretestScore ?? 0,
-        pretestTotal: saved?.pretestTotal ?? 8,
+        pretestTotal: saved?.pretestTotal ?? PRETEST_QUESTIONS.length,
         progressMissions: `${missionCount}/6 Misi`,
         xp,
         ...(userDiagnostic
@@ -404,7 +405,7 @@ export default function App() {
   // Callback simpan jawaban pretest per nomor soal secara instan
   const handleSavePretestAnswer = (updatedAnswers) => {
     setPretestAnswers(updatedAnswers);
-    const isAllAnswered = Object.keys(updatedAnswers || {}).length >= 8;
+    const isAllAnswered = Object.keys(updatedAnswers || {}).length >= PRETEST_QUESTIONS.length;
     if (isAllAnswered) {
       setIsPretestCompleted(true);
       setIsPretestLocked(false);
@@ -423,7 +424,7 @@ export default function App() {
     setIsPretestCompleted(true);
 
     const score = result?.score ?? 0;
-    const total = result?.total ?? 8;
+    const total = result?.total ?? PRETEST_QUESTIONS.length;
     const finalAnswers = result?.answers || pretestAnswers;
     setPretestAnswers(finalAnswers);
 
@@ -608,7 +609,7 @@ export default function App() {
             onBackToHome={() => {
               setIsPretestLocked(false);
               const saved = getCourseProgress(currentUser) || {};
-              if (saved.pretestCompleted || saved.pretestFinished || Object.keys(pretestAnswers || {}).length >= 8) {
+              if (saved.pretestCompleted || saved.pretestFinished || Object.keys(pretestAnswers || {}).length >= PRETEST_QUESTIONS.length) {
                 setIsPretestCompleted(true);
               }
               setCurrentView('home');

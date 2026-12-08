@@ -15,6 +15,7 @@
 
 import { isTeacherEmail } from '../config/teachers';
 import { syncStudentRecordToFirestore } from '../services/firebase';
+import { PRETEST_QUESTIONS } from '../data/pretestQuestions';
 
 const STORAGE_KEYS = {
   AUTH: 'koligatif_auth_user_v1',
@@ -82,7 +83,7 @@ export const getEmptyProgress = () => ({
   labState: {},            // lab {}
   pretestCompleted: false,
   pretestScore: 0,
-  pretestTotal: 8,
+  pretestTotal: PRETEST_QUESTIONS.length,
   pretestAnswers: {},
   pretestFinished: false,
   labVirtualCompleted: false,
@@ -127,7 +128,7 @@ export function getCourseProgress(user = null) {
           ...oldData,
           completedChapters: oldData.completedChapters || [],
           pretestAnswers: oldData.pretestAnswers || {},
-          pretestCompleted: Boolean(oldData.pretestCompleted || (oldData.pretestAnswers && Object.keys(oldData.pretestAnswers).length >= 8))
+          pretestCompleted: Boolean(oldData.pretestCompleted || (oldData.pretestAnswers && Object.keys(oldData.pretestAnswers).length >= PRETEST_QUESTIONS.length))
         };
         setStoredData(key, data);
         try { localStorage.removeItem(oldKey); } catch (e) {}
@@ -140,7 +141,7 @@ export function getCourseProgress(user = null) {
     const isPretestDone = Boolean(
       data.pretestCompleted || 
       data.pretestFinished || 
-      (data.pretestAnswers && Object.keys(data.pretestAnswers).length >= 8)
+      (data.pretestAnswers && Object.keys(data.pretestAnswers).length >= PRETEST_QUESTIONS.length)
     );
 
     return {
@@ -171,7 +172,7 @@ export function saveCourseProgress(progress, user = null) {
   const isPretestDone = Boolean(
     progress.pretestCompleted ||
     progress.pretestFinished ||
-    (progress.pretestAnswers && Object.keys(progress.pretestAnswers).length >= 8)
+    (progress.pretestAnswers && Object.keys(progress.pretestAnswers).length >= PRETEST_QUESTIONS.length)
   );
 
   const dataToSave = {
